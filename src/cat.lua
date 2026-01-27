@@ -15,8 +15,8 @@ local args = {...}
 
 local infile
 
-io.input(io.stdin)
-io.output(io.stdout)
+-- io.input(io.stdin)		-- io.stdin is the default input stream
+-- io.output(io.stdout)		-- io.stdout is the default output stream
 
 function program.usage()
 	print(string.format("Usage: %s [OPTION]... [FILE]...",program._NAME))
@@ -43,6 +43,18 @@ function program.usage()
 	print(string.format("  %s        Copy standard input to standard output.",program._NAME))
 end
 
-program.usage()
+function program.simple_cat(buffer_size)
+	buffer_size = buffer_size or 2^13	-- 8K
+	while true do
+		local block = io.read(buffer_size)
+		if not block then
+			break
+		end
+		io.write(block)
+	end
+end
+
+-- program.usage()
+program.simple_cat()
 
 return 0
