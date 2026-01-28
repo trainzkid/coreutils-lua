@@ -1,7 +1,7 @@
 add_custom_target(cat ALL
 	COMMAND ${CMAKE_COMMAND} -E copy_if_different
 	${CMAKE_SOURCE_DIR}/src/cat.lua
-	${CMAKE_BINARY_DIR}/cat.lua
+	${CMAKE_BINARY_DIR}/cat
 	COMMENT "Copying Lua script to build directory"
 )
 
